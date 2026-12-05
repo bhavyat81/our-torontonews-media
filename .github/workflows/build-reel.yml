@@ -1,0 +1,37 @@
+name: build-reel
+on:
+  push:
+    paths: ['specs/**', 'assets.tsv', 'make_reel.sh', 'fetch_assets.sh']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg 7.1 (static)
+        run: |
+          curl -fsSL -o ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n7.1-latest-linux64-gpl-7.1.tar.xz
+          tar xf ff.tar.xz
+          sudo cp ffmpeg-n7.1-*/bin/ffmpeg ffmpeg-n7.1-*/bin/ffprobe /usr/local/bin/
+          ffmpeg -version | head -1
+      - name: Fetch fonts and Commons photos
+        run: bash fetch_assets.sh
+      - name: Build any spec that has no mp4 yet
+        run: |
+          mkdir -p reels
+          for s in specs/*.tsv; do
+            n=$(basename "$s" .tsv)
+            if [ ! -f "reels/$n.mp4" ]; then
+              COVER_AT=$(grep -m1 '^#cover_at=' "$s" | cut -d= -f2 || true)
+              COVER_AT=${COVER_AT:-11.5} bash make_reel.sh "$s" "reels/$n.mp4" "reels/$n-cover.jpg"
+            fi
+          done
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reels
+          git diff --cached --quiet || git commit -m "Build reels [skip ci]"
+          git push

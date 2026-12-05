@@ -1,0 +1,7 @@
+# image<TAB>seconds<TAB>label<TAB>headline (\n = line break)<TAB>dim (0-0.8 black overlay)
+#cover_at=11.5
+assets/snow.jpg	3.5	WHAT WE ASKED FOR	A WHITE\nCHRISTMAS	0
+assets/fog1.jpg	3.5	WHAT WE GOT	11°C AND\nTHICK FOG	0
+assets/rain.jpg	3	ALSO	RAIN.\nOBVIOUSLY.	0.1
+assets/fog2.jpg	3.5	TORONTO IN DECEMBER	PICK A\nSEASON	0
+assets/rain.jpg	3.5	COMMENT BELOW	TAG SOMEONE\nWHO WORE SHORTS\nAND A PARKA\nTODAY	0.45
