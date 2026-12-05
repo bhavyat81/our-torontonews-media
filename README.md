@@ -1,43 +1,62 @@
-# our-torontonews-media — daily funny-Toronto Reel pipeline
+# our-torontonews-media — daily funny-Toronto meme Reel pipeline
 
 Media host + build pipeline for the Instagram Reels of @our_torontonews (posted through Buffer).
 Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https://github.com/bhavyat81/our-torontonews-media
 
-## Daily steps (concept -> assets -> ffmpeg -> GitHub -> Buffer)
-1. **Concept** – one relatable, harmless Toronto joke (weather, TTC delays, Gardiner traffic, raccoons, "5°C = parka" ...).
-   Nothing mocking real people, communities or tragedies; no identifiable people; no logos.
-   Check facts first (e.g. WeatherForecast for the day's real temperature).
-2. **Assets** – find freely licensed photos on Wikimedia Commons (CC0 / CC BY / CC BY-SA / public domain; no NC/ND).
-   Search: `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=Toronto+fog&gsrnamespace=6&prop=imageinfo&iiprop=url|extmetadata`.
-   Add a line per photo to `assets.tsv` (file, url, author, license, page) and to `CREDITS.md`.
-3. **Spec** – write `specs/YYYY-MM-DD-slug.tsv` (TAB separated: image, seconds, label, headline with `\n`, dim 0-0.8).
-   5 scenes of ~3-3.5 s -> 15-20 s. Optional `#cover_at=<seconds>` line picks the cover frame.
-4. **Build (local, to review)** – `bash fetch_assets.sh && ./make_reel.sh specs/<name>.tsv reels/<name>.mp4 reels/<name>-cover.jpg`
-   -> 1080x1920, 30 fps, H.264 + silent AAC, ~5 MB. Extract frames (`ffmpeg -ss T -i x.mp4 -frames:v 1 f.png`) and LOOK at them:
-   spelling, text inside safe margins (y 300-1500, x 90-990), no identifiable faces.
-5. **Commit to GitHub** – the GitHub connector can only push TEXT, so don't push the mp4 from the box. Push the new spec / assets.tsv / script
-   changes (`push_files`) to `main`; the GitHub Action `build-reel` (.github/workflows/build-reel.yml) fetches the photos + font,
-   runs `make_reel.sh` for every spec without an mp4, and commits `reels/<name>.mp4` + `reels/<name>-cover.jpg`.
-   Poll `get_file_contents`/curl until `https://raw.githubusercontent.com/bhavyat81/our-torontonews-media/main/reels/<name>.mp4`
-   returns `200 content-type: video/mp4` with the right size; download it and re-check frames.
+## Owner rules (Dec 5 feedback: "delete credits ... wordings, images suck! do better")
+- **NO credits anywhere** – no "Photo/Video:" line in the caption, nothing in the video. So NO CC-BY/BY-SA photos.
+  Visuals come only from **cursor.studio GenerateVideo** clips.
+- **Meme wording**: native Instagram meme style, lowercase-casual, short, relatable, actually funny to a Torontonian.
+  Hook in the first 1.5 s ("pov:", "me vs", "nobody: / toronto raccoons:", "city: ... / toronto raccoons:").
+  Max ~8 words per screen, big bold white text with black stroke, centred, top 250 px and bottom 400 px clear.
+  Spell-check every screen. No emoji inside the video (font can't render them) – emoji go in the caption.
+- One concept per reel, 8-15 s, fast cuts (3-4 shots of 3-4.5 s). Quality over quantity.
+- Nothing mocking real people, communities, ethnicities or tragedies; no identifiable people; no brand logos.
+
+## Daily steps
+1. **Concept** – pick the single funniest idea (raccoons vs green bins, TTC delays, Gardiner traffic, 5°C parka/shorts weather,
+   condo cranes, "line at the new brunch spot", etc.). Write the screens first; ask "would a Toronto meme page post this?"
+2. **Clips** – GenerateVideo (read its schema first), text-to-video, `aspect_ratio: "9:16"`, `resolution: "1080p"`, `duration: 5`.
+   Prompt: "Realistic smartphone footage, vertical ... (scene) ... handheld phone camera, natural light, documentary realism,
+   no people / no identifiable faces, no text, no logos". Copy outputs to `clips/`.
+   Review: extract 4 frames per clip (`ffmpeg -ss T -i clip.mp4 -frames:v 1 -vf scale=270:-2 f.png`, hstack) and LOOK.
+   Regenerate anything AI-weird (extra limbs, melted paws, gibberish text/logos). Trim around bad moments (e.g. a logo appearing late).
+   Generated clips carry an audio track of unknown content – the builder drops it and uses silence.
+3. **Spec** – `meme-specs/YYYY-MM-DD-slug.tsv`:
+   ```
+   CLIP	clips/r1.mp4	0.3	3.4
+   TEXT	0	1.9	270	city: "new bins are\nraccoon-proof"
+   TEXT	1.9	3.4	270	toronto raccoons:
+   COVER	9.0
+   ```
+   (TEXT times are relative to the shot; y = top of the text block, 260-1300; place text over sky/background, not faces.)
+4. **Build** – `./make_reel.sh meme-specs/<name>.tsv reels/<name>.mp4 reels/<name>-cover.jpg`
+   -> ~5 MB reel + cover, and `upload/<file>.b64.partNN` chunks. Extract frames from the FINAL mp4 and look again
+   (spelling, text size, safe zone, cover = funniest frame).
+5. **Commit to GitHub** – the GitHub connector only pushes text, so push the base64 chunks with `push_files`
+   (max 4 `$file:` args per call). Push every chunk EXCEPT `.part00` of the mp4 first, then push the mp4 `.part00` last
+   (the Action decodes a file as soon as its part00 exists). Also push the spec. The `build-reel` Action
+   (.github/workflows/build-reel.yml) decodes `upload/<file>.b64.part*` -> `reels/<file>`, removes the chunks and commits.
+   Check: `curl -sIL https://raw.githubusercontent.com/bhavyat81/our-torontonews-media/main/reels/<name>.mp4` -> 200 and the
+   exact byte size of the local file; download it and `cmp` with the local mp4.
 6. **Buffer reel post** – `create_post` on Instagram channel `6b0aaff78541f09ecbd18419` (org `6b0aa27354c2c2e547be5dc9`):
    ```json
    {"channelId":"6b0aaff78541f09ecbd18419","schedulingType":"automatic","mode":"shareNow",
-    "text":"<caption + credits + 15-25 hashtags>",
-    "assets":[{"video":{"url":"<raw.githubusercontent URL>","metadata":{"thumbnailOffset":11500}}}],
+    "text":"<one funny line> + <tag the friend who...> + 15-25 hashtags (no credits)",
+    "assets":[{"video":{"url":"<raw.githubusercontent URL>","metadata":{"thumbnailOffset":<cover ms>}}}],
     "metadata":{"instagram":{"type":"reel","shouldShareToFeed":true,"geolocation":{"text":"Toronto, Ontario"}}}}
    ```
-   Then `get_post` until `status` = `sent`, and read the Instagram permalink from it.
-7. Relay the Instagram link to the owner. Caption must carry `Photo:` credits for CC BY / BY-SA photos (see CREDITS.md).
+   `get_post` until `status` = `sent`; the Instagram link is in `externalLink`. Relay it to the owner.
+   Hashtags: #TorontoNews #GTAnews #Toronto #the6ix #TorontoLife #TorontoMemes #TorontoFunny #TorontoReels #Ontario #GTA #TTC + topic tags.
 
 ## Files
-- `make_reel.sh` – ffmpeg builder (Ken-Burns zoom + auto-sized bold captions, Barlow Condensed Bold, SIL OFL).
-- `fetch_assets.sh` – downloads font + Commons photos listed in `assets.tsv`.
-- `specs/` – one TSV per reel. `reels/` – built mp4s + covers. `CREDITS.md` – photo licences.
+- `make_reel.sh` – current builder (wraps `make_meme_reel.py`, re-encodes, writes upload chunks).
+- `make_meme_reel.py` – clips + timed captions (Poppins ExtraBold, SIL OFL; auto-sized; subtle push-in).
+- `meme-specs/` – one TSV per meme reel. `reels/` – built mp4s + covers. `clips/` (box only) – GenerateVideo clips.
+- Legacy (don't use – needs photo credits): `make_reel_photos.sh`, `fetch_assets.sh`, `assets.tsv`, `specs/`, `CREDITS.md`.
 
-## Notes from the first run (2026-12-05)
-- First reel: https://www.instagram.com/reel/Dgj1HSABA4e/ (Buffer post 6b13c863a9e9f3efc015f717, status `sent` ~1 min after `shareNow`).
-- raw.githubusercontent.com serves the mp4 as `content-type: application/octet-stream`; Buffer still accepted it (detected video/mp4, h264, 17 s).
-- Buffer saves `geolocation` as null for text-only locations (needs an Instagram location id) – the post still publishes fine.
-- The first Action run failed on a wrong ffmpeg URL; fixed (BtbN `ffmpeg-master-latest-linux64-gpl`). Build takes ~1 min.
-- Workflow only builds specs that have no mp4 yet, so re-pushing is safe. To rebuild one, delete its mp4 in `reels/` and push, or run the workflow manually.
+## Notes
+- raw.githubusercontent.com serves mp4 as `application/octet-stream`; Buffer accepts it.
+- Buffer stores text-only `geolocation` as null (needs an Instagram location id); posts still publish.
+- Reels so far: 2026-12-05 December weather (photos, owner disliked) https://www.instagram.com/reel/Dgj1HSABA4e/ ;
+  2026-12-05 raccoon-proof bin (GenerateVideo meme).

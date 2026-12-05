@@ -1,7 +1,7 @@
 name: build-reel
 on:
   push:
-    paths: ['specs/**', 'assets.tsv', 'make_reel.sh', 'fetch_assets.sh', '.github/workflows/build-reel.yml']
+    paths: ['specs/**', 'assets.tsv', 'make_reel.sh', 'fetch_assets.sh', '.github/workflows/build-reel.yml', 'upload/**']
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,6 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Decode uploaded binaries (upload/<file>.b64.partNN -> reels/<file>)
+        run: |
+          mkdir -p reels
+          for first in upload/*.b64.part00; do
+            [ -e "$first" ] || continue
+            name=$(basename "$first" .b64.part00)
+            cat upload/"$name".b64.part* | base64 -d > reels/"$name"
+            ls -la reels/"$name"
+            git rm -q upload/"$name".b64.part*
+          done
       - name: Install ffmpeg (static BtbN build)
         run: |
           curl -fsSL -o ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz
@@ -32,6 +42,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reels
+          git add -A reels
           git diff --cached --quiet || git commit -m "Build reels [skip ci]"
           git push
