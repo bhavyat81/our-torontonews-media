@@ -1,0 +1,20 @@
+# meme reel: toronto drivers after 2 cm of snow.
+# music_private_eye_comedy has stings at 2.35 s and 6.65 s; it is edited into two parts so both stings land on cuts
+# (part A 0.1-3.65 -> reel 0-3.55, part B 4.2-8.8 -> reel 3.6-8.2; sting #2 lands on the cut to the 401 at 6.05).
+CLIP	clips/s1.mp4	0.0	3.6
+TEXT	0	2.35	270	forecast:\n"2 cm of snow"
+TEXT	2.35	3.6	270	toronto drivers:
+CLIP	clips/s2b.mp4	0.0	2.45
+TEXT	0	2.45	270	it's flat.\nthere's no hill.
+CLIP	clips/s3.mp4	0.0	5.0	1.9
+TEXT	0	2.15	270	the 401 at 4 pm:
+TEXT	2.15	6.9	270	every.\nsingle.\nyear.
+MUSIC	sounds/music_private_eye_comedy.mp3	0	0.1	3.55	-18	0.15
+MUSIC	sounds/music_private_eye_comedy.mp3	3.6	4.2	4.6	-18	0.3
+SFX	sounds/sfx_record_scratch.mp3	3.5	-17	0	0.9
+SFX	sounds/sfx_bruh.mp3	5.0	-14
+SFX	sounds/sfx_whoosh_zoom.mp3	5.95	-19	0	0.35
+SFX	sounds/sfx_car_horn_stuck.mp3	6.4	-21	0.3	1.8
+SFX	sounds/sfx_sad_trombone.mp3	7.95	-13
+CLIPAUDIO	-28
+COVER	4.8

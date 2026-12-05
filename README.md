@@ -13,6 +13,27 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
 - One concept per reel, 8-15 s, fast cuts (3-4 shots of 3-4.5 s). Quality over quantity.
 - Nothing mocking real people, communities, ethnicities or tragedies; no identifiable people; no brand logos.
 
+## Sound (required on every reel – owner, Dec 5: "add sound, much better and relevant")
+- Every reel gets **one background track + 3-6 SFX timed to the beats**. Licence: **CC0 / public domain or Pixabay Content
+  License only**. Never copyrighted pop songs. Never put sound credits in the caption; record them in `sounds/LICENSES.tsv`.
+- **Vetted library on the box**: `/workspace/our-torontonews-reels/sounds/` (mp3 files are box-only; `sounds/LICENSES.tsv` is in
+  the repo). Each entry was checked on its Freesound page (shows "Creative Commons 0", publicdomain/zero/1.0).
+  Music: `music_private_eye_comedy` (sneaky pizzicato/tuba spoof, stings at 2.35 s & 6.65 s), `music_numskull_dumb_comedy`
+  (silly cartoon loop), `music_cute_happy_beat` (quirky electronic), `music_chiptune_happy` (8-bit), `music_goofy_song`.
+  SFX: record scratch, sad trombone, bruh (x2), whoosh (x2), car horn (stuck driver), honking traffic, crowd laugh, winter wind.
+- **Adding new sounds**: `./fs_search.sh "sad trombone"` (Freesound search filtered to CC0) -> `./fs_get.sh <sound page url> <name>`
+  (refuses anything not CC0, downloads the HQ preview mp3 to `sounds/`, appends to `sounds/LICENSES.tsv`).
+  Pixabay pages block scripted fetches; only use a Pixabay track if its page was opened and shows the Pixabay Content License.
+- **Vetting**: `venv-whisper/bin/python transcribe.py <files>` (faster-whisper "base") – music must have no lyrics/garbled speech;
+  GenerateVideo clip audio may be kept as a low bed (`CLIPAUDIO -28`) only if it has no speech and sounds like ambience
+  (noise-like: spectral flatness > ~0.1; see the numpy check used on Dec 5).
+- **Timing**: find the music's accents (energy envelope / onsets with numpy) and put cuts and text changes on them; it's fine to
+  edit the track into parts with two `MUSIC` lines so stings land on cuts. Typical: whoosh/record scratch on the hook cut,
+  "bruh" on the absurd beat, sad trombone (or crowd laugh) on the punchline, ambience SFX (horns, wind) low.
+- **Mix**: music ≈ -18 LUFS, SFX -12…-17 (horns/ambience -21), clip bed -28; the builder normalises each source, mixes, then
+  2-pass loudnorm to **-14 LUFS integrated, true peak ≤ -1.5 dBTP** (+ limiter). Check:
+  `ffmpeg -i reel.mp4 -af ebur128=peak=true -f null -` (I ≈ -14, Peak ≤ -1) and `volumedetect` (max_volume < 0).
+
 ## Daily steps
 1. **Concept** – pick the single funniest idea (raccoons vs green bins, TTC delays, Gardiner traffic, 5°C parka/shorts weather,
    condo cranes, "line at the new brunch spot", etc.). Write the screens first; ask "would a Toronto meme page post this?"
@@ -21,14 +42,19 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
    no people / no identifiable faces, no text, no logos". Copy outputs to `clips/`.
    Review: extract 4 frames per clip (`ffmpeg -ss T -i clip.mp4 -frames:v 1 -vf scale=270:-2 f.png`, hstack) and LOOK.
    Regenerate anything AI-weird (extra limbs, melted paws, gibberish text/logos). Trim around bad moments (e.g. a logo appearing late).
-   Generated clips carry an audio track of unknown content – the builder drops it and uses silence.
+   Generated clips carry their own audio – only use it via `CLIPAUDIO` after vetting (see Sound).
 3. **Spec** – `meme-specs/YYYY-MM-DD-slug.tsv`:
    ```
    CLIP	clips/r1.mp4	0.3	3.4
    TEXT	0	1.9	270	city: "new bins are\nraccoon-proof"
    TEXT	1.9	3.4	270	toronto raccoons:
+   MUSIC	sounds/music_private_eye_comedy.mp3	0	0.1	3.55	-18	0.15
+   SFX	sounds/sfx_record_scratch.mp3	3.5	-17	0	0.9
+   SFX	sounds/sfx_sad_trombone.mp3	7.95	-13
+   CLIPAUDIO	-28
    COVER	9.0
    ```
+   Full format in the docstring of `make_meme_reel.py` (CLIP can take a 5th column = freeze-frame hold seconds).
    (TEXT times are relative to the shot; y = top of the text block, 260-1300; place text over sky/background, not faces.)
 4. **Build** – `./make_reel.sh meme-specs/<name>.tsv reels/<name>.mp4 reels/<name>-cover.jpg`
    -> ~5 MB reel + cover, and `upload/<file>.b64.partNN` chunks. Extract frames from the FINAL mp4 and look again
@@ -51,7 +77,9 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
 
 ## Files
 - `make_reel.sh` – current builder (wraps `make_meme_reel.py`, re-encodes, writes upload chunks).
-- `make_meme_reel.py` – clips + timed captions (Poppins ExtraBold, SIL OFL; auto-sized; subtle push-in).
+- `make_meme_reel.py` – clips + timed captions (Poppins ExtraBold, SIL OFL; auto-sized; subtle push-in) + music/SFX mix + loudnorm.
+- `fs_search.sh`, `fs_get.sh` – find/verify/download CC0 sounds. `transcribe.py` – speech check (venv-whisper on the box).
+- `sounds/LICENSES.tsv` – licence record for every sound used.
 - `meme-specs/` – one TSV per meme reel. `reels/` – built mp4s + covers. `clips/` (box only) – GenerateVideo clips.
 - Legacy (don't use – needs photo credits): `make_reel_photos.sh`, `fetch_assets.sh`, `assets.tsv`, `specs/`, `CREDITS.md`.
 
@@ -60,4 +88,5 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
 - Push upload chunks only after the previous Action run finished (the workflow now has a concurrency group + `git pull --rebase` before pushing).
 - Buffer stores text-only `geolocation` as null (needs an Instagram location id); posts still publish.
 - Reels so far: 2026-12-05 December weather (photos, owner disliked) https://www.instagram.com/reel/Dgj1HSABA4e/ ;
-  2026-12-05 raccoon-proof bin (GenerateVideo meme) https://www.instagram.com/reel/Dgj2wahSNUV/
+  2026-12-05 raccoon-proof bin (GenerateVideo meme, silent) https://www.instagram.com/reel/Dgj2wahSNUV/ (owner: blowing up);
+  2026-12-05 first-snow drivers (meme + music/SFX) – see below.
