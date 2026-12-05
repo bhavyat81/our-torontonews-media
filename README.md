@@ -57,6 +57,7 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
 
 ## Notes
 - raw.githubusercontent.com serves mp4 as `application/octet-stream`; Buffer accepts it.
+- Push upload chunks only after the previous Action run finished (the workflow now has a concurrency group + `git pull --rebase` before pushing).
 - Buffer stores text-only `geolocation` as null (needs an Instagram location id); posts still publish.
 - Reels so far: 2026-12-05 December weather (photos, owner disliked) https://www.instagram.com/reel/Dgj1HSABA4e/ ;
-  2026-12-05 raccoon-proof bin (GenerateVideo meme).
+  2026-12-05 raccoon-proof bin (GenerateVideo meme) https://www.instagram.com/reel/Dgj2wahSNUV/
