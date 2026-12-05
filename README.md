@@ -34,3 +34,10 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
 - `make_reel.sh` – ffmpeg builder (Ken-Burns zoom + auto-sized bold captions, Barlow Condensed Bold, SIL OFL).
 - `fetch_assets.sh` – downloads font + Commons photos listed in `assets.tsv`.
 - `specs/` – one TSV per reel. `reels/` – built mp4s + covers. `CREDITS.md` – photo licences.
+
+## Notes from the first run (2026-12-05)
+- First reel: https://www.instagram.com/reel/Dgj1HSABA4e/ (Buffer post 6b13c863a9e9f3efc015f717, status `sent` ~1 min after `shareNow`).
+- raw.githubusercontent.com serves the mp4 as `content-type: application/octet-stream`; Buffer still accepted it (detected video/mp4, h264, 17 s).
+- Buffer saves `geolocation` as null for text-only locations (needs an Instagram location id) – the post still publishes fine.
+- The first Action run failed on a wrong ffmpeg URL; fixed (BtbN `ffmpeg-master-latest-linux64-gpl`). Build takes ~1 min.
+- Workflow only builds specs that have no mp4 yet, so re-pushing is safe. To rebuild one, delete its mp4 in `reels/` and push, or run the workflow manually.
