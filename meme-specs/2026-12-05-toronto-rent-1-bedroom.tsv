@@ -1,0 +1,17 @@
+# meme reel: touring a $2,800 toronto 'luxury 1 bedroom' -> bedroom is a den with a curtain, view is the next condo.
+# music_goofy_song beat every 0.35 s; source offset 0.35 puts beats on reel multiples of 0.35, cuts at 3.15/6.3 on beat. Record scratch stops music on the view cut, music returns on the price punchline.
+CLIP	clips/rent_c1.mp4	0.2	3.15
+TEXT	0	1.75	270	listing:\n"spacious\nluxury 1 bed"
+TEXT	1.75	3.15	270	the "bedroom":
+CLIP	clips/rent_c2.mp4	0.4	3.15
+TEXT	0.2	3.15	270	it's a den.\nwith a curtain.
+CLIP	clips/rent_c3.mp4	0.6	4.2	1.2
+TEXT	0	1.75	270	the "view":
+TEXT	1.75	5.4	270	$2,800/month.\nutilities extra.
+MUSIC	sounds/music_goofy_song.mp3	0	0.35	6.25	-18	0.1
+MUSIC	sounds/music_goofy_song.mp3	8.05	1.75	3.65	-18	1.0
+SFX	sounds/sfx_whoosh_small.mp3	3.05	-17	0	0.5
+SFX	sounds/sfx_bruh.mp3	4.6	-14
+SFX	sounds/sfx_record_scratch.mp3	6.2	-16	0	0.9
+SFX	sounds/sfx_sad_trombone.mp3	8.1	-13	0	3.6
+COVER	4.6
