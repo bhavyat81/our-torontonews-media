@@ -1,0 +1,18 @@
+# meme reel: waiting for the TTC shuttle bus in the snow -> 3 buses show up at once (bus bunching).
+# music_numskull_dumb_comedy beat every ~0.8 s starting 0.39 s; cuts at 3.2 / 6.4 land on beats. Music stops (record scratch) on the empty street, returns for the punchline.
+CLIP	clips/t_b1.mp4	0.3	3.2
+TEXT	0	1.6	270	ttc: "shuttle buses\nevery 5 min"
+TEXT	1.6	3.2	270	me, 40 min later:
+CLIP	clips/t_b2.mp4	0.5	3.2
+TEXT	0.3	3.2	270	not one bus.\nnot one.
+CLIP	clips/t_b3.mp4	0.0	4.6	1.4
+TEXT	0	2.4	270	then out of nowhere:
+TEXT	2.4	6.0	270	3 at once.\nevery single time.
+MUSIC	sounds/music_numskull_dumb_comedy.mp3	0	0.39	3.2	-18	0.12
+MUSIC	sounds/music_numskull_dumb_comedy.mp3	6.4	6.79	6.0	-18	0.9
+SFX	sounds/sfx_record_scratch.mp3	3.1	-16	0	0.9
+SFX	sounds/amb_winter_wind.mp3	3.2	-21	5	3.3
+SFX	sounds/sfx_bruh.mp3	5.2	-14
+SFX	sounds/sfx_whoosh_zoom.mp3	6.2	-18	0	0.4
+SFX	sounds/sfx_sad_trombone.mp3	8.8	-14	0	3.6
+COVER	9.6
