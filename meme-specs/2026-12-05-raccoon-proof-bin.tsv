@@ -1,0 +1,10 @@
+# meme reel: toronto raccoons vs the "raccoon-proof" green bin
+CLIP	clips/r1.mp4	0.3	3.4
+TEXT	0	1.9	270	city: "new bins are\nraccoon-proof"
+TEXT	1.9	3.4	270	toronto raccoons:
+CLIP	clips/r2.mp4	0.3	3.7
+TEXT	0	1.7	270	say less
+TEXT	1.7	3.7	270	first try btw
+CLIP	clips/r3.mp4	0.0	4.4
+TEXT	0	4.4	262	they have keys\nat this point
+COVER	9.0
