@@ -1,0 +1,20 @@
+# meme reel: sunny lunch -> pitch dark at 4:45pm, Toronto December darkness (Dec 7 2026, evening).
+# music_numskull_dumb_comedy beat ~0.8 s from src 0.39; cuts at 3.2/5.6/8.0 on beats. Record scratch kills music on the darkness, wind bed, music returns for punchline.
+CLIP	clips/dark_p1.mp4	0.3	3.2
+TEXT	0	3.2	270	me at lunch:\n"what a nice day"
+CLIP	clips/dark_p2.mp4	0.5	2.4
+TEXT	0	1.2	270	toronto at 4:45pm:
+TEXT	1.2	2.4	270	who turned off\nthe sun??
+CLIP	clips/dark_p3.mp4	1.0	2.4
+TEXT	0	2.4	270	5pm. my body\nthinks it's 11
+CLIP	clips/dark_p4.mp4	1.2	3.2	1.2
+TEXT	0	1.6	270	me at 6:15pm:
+TEXT	1.6	4.4	270	goodnight\ntoronto
+MUSIC	sounds/music_numskull_dumb_comedy.mp3	0	0.39	3.2	-18	0.1
+MUSIC	sounds/music_numskull_dumb_comedy.mp3	8.0	8.39	4.4	-18	1.0
+SFX	sounds/sfx_record_scratch.mp3	3.1	-16	0	0.9
+SFX	sounds/amb_winter_wind.mp3	3.3	-22	0	4.7
+SFX	sounds/sfx_bruh.mp3	6.2	-14
+SFX	sounds/sfx_whoosh_zoom.mp3	7.85	-18	0	0.4
+SFX	sounds/sfx_sad_trombone.mp3	9.7	-13	0	2.7
+COVER	10.6
