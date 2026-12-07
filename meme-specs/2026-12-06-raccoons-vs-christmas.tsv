@@ -1,0 +1,20 @@
+# meme reel: toronto raccoons vs christmas decorations (Dec 6 2026).
+# music_private_eye_comedy stings at src 2.35 s (reel 1.9, raccoon reveal) and src 6.65 s (reel 4.9, cut to ornament heist). Record scratch kills music before the punchline.
+CLIP	clips/x_c1.mp4	0.2	1.9
+TEXT	0	1.9	270	you: decorates the\nporch for christmas
+CLIP	clips/x_c2.mp4	0.4	3.0
+TEXT	0	1.3	1150	toronto raccoons:
+TEXT	1.3	3.0	1150	"relax, we're\njust helping"
+CLIP	clips/x_c3.mp4	1.0	3.0
+TEXT	0	3.0	270	*takes one\nornament as a tip*
+CLIP	clips/x_c4.mp4	0.3	4.2
+TEXT	0	4.2	270	merry christmas\nfrom the real\nlandlords
+MUSIC	sounds/music_private_eye_comedy.mp3	0	0.45	4.9	-18	0.1
+MUSIC	sounds/music_private_eye_comedy.mp3	4.9	6.65	3.0	-18	0.2
+SFX	sounds/sfx_whoosh_zoom.mp3	1.75	-18	0	0.4
+SFX	sounds/sfx_bruh.mp3	3.25	-14
+SFX	sounds/sfx_whoosh_small.mp3	4.8	-19	0	0.6
+SFX	sounds/sfx_record_scratch.mp3	7.75	-16	0	0.9
+SFX	sounds/sfx_sad_trombone.mp3	8.4	-14	0	3.6
+SFX	sounds/sfx_crowd_laugh.mp3	9.6	-17	0	2.5
+COVER	8.6
