@@ -94,7 +94,14 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
   2026-12-06 lost in the PATH https://www.instagram.com/reel/Dgp3A9wqTG_/ ; 2026-12-06 raccoons vs christmas https://www.instagram.com/reel/Dgp4QmjTmZM/ ;
   2026-12-08 december patio season ("forecast: +5°C" -> "toronto:" / patio / "it's basically spring" / "toronto weather 20 mins later:" squall)
   https://www.instagram.com/reel/DgsY3driptw/ (Buffer 6b182a1fd136b16f6384e0dd, 12.55 s, -13.9 LUFS).
+  2026-12-08 evening battle of the QEW (PWHL Sceptres home opener vs Hamilton Havoc, 7pm: "pov: leaving hamilton at 5:30 for the
+  7pm game" / "the QEW at 5:31:" / "the gardiner:" -> "still the gardiner:" / "made it for the 3rd period"; music_chiptune_happy)
+  https://www.instagram.com/reel/DgtJ1oGogFo/ (Buffer 6b188e86714dca048f7eb050, 12.5 s, -13.8 LUFS).
 - Keep reels ~7 MB: if make_reel.sh output is >8 MB, re-encode the final mp4 with `-crf 27` (Dec 8: 12.5 MB -> 7.0 MB, 11 chunks).
   Re-split for push with `base64 -w 0 f.mp4 | split -b 847000 -d -a 2 - upload/f.mp4.b64.part` (make_reel.sh's own chunks are 2.3 MB, too big for one call).
 - Pushing chunks back-to-back can hit "Update is not a fast forward" when the Action commits in between; just retry that push once.
+- Buffer `create_post` (Dec 8 evening) now takes assets by id only: first `upload_asset` {organizationId, url (raw.githubusercontent
+  URL), name} -> asset id, then `assets:[{"video":{"id":"<asset id>","metadata":{"thumbnailOffset":<ms>}}}]`.
+- make_meme_reel.py fix (Dec 8): the shot trim `-t` is now an input option; before, the second output `-t` overrode it, so CLIP
+  `hold` never froze (it just played on). Holds now freeze the last trimmed frame as intended.
 - Wording: never claim a forecast that isn't real; the "+5°C" hook was the actual Dec 8 forecast high. "°" renders in Poppins ExtraBold.

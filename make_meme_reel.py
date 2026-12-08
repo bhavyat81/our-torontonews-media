@@ -50,7 +50,7 @@ for i, s in enumerate(shots):
                   f"text_align=center:x=(w-text_w)/2:y={y}:enable='between(t,{a},{b})'")
     vf.append("format=yuv420p")
     p = os.path.join(tmp, f"s{i}.mp4"); parts.append(p)
-    ff("-ss", str(s["ss"]), "-i", s["path"], "-t", str(s["dur"]), "-an", "-vf", ",".join(vf),
+    ff("-ss", str(s["ss"]), "-t", str(s["dur"]), "-i", s["path"], "-an", "-vf", ",".join(vf),
        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-r", "30", "-t", str(total), p)
     s["total"] = total
 lst = os.path.join(tmp, "list.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
