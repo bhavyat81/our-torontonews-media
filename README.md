@@ -85,9 +85,16 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
 
 ## Notes
 - raw.githubusercontent.com serves mp4 as `application/octet-stream`; Buffer accepts it.
-- push_files payload limit is ~5-7 MB: push at most 2 chunks (2.3 MB each) per call (3 gave HTTP 413).
+- push_files from a TS cell: call args limit is 1 MB -> split mp4 base64 into 847000-byte parts (`base64 f.mp4 | split -b 847000 -d -a 2 - upload/f.mp4.b64.part`), push ONE part per call, part00 last.
 - Push upload chunks only after the previous Action run finished (the workflow now has a concurrency group + `git pull --rebase` before pushing).
 - Buffer stores text-only `geolocation` as null (needs an Instagram location id); posts still publish.
 - Reels so far: 2026-12-05 December weather (photos, owner disliked) https://www.instagram.com/reel/Dgj1HSABA4e/ ;
   2026-12-05 raccoon-proof bin (GenerateVideo meme, silent) https://www.instagram.com/reel/Dgj2wahSNUV/ (owner: blowing up);
   2026-12-05 first-snow drivers (meme + music/SFX, -13.8 LUFS) https://www.instagram.com/reel/Dgj-KuKRddK/
+  2026-12-06 lost in the PATH https://www.instagram.com/reel/Dgp3A9wqTG_/ ; 2026-12-06 raccoons vs christmas https://www.instagram.com/reel/Dgp4QmjTmZM/ ;
+  2026-12-08 december patio season ("forecast: +5°C" -> "toronto:" / patio / "it's basically spring" / "toronto weather 20 mins later:" squall)
+  https://www.instagram.com/reel/DgsY3driptw/ (Buffer 6b182a1fd136b16f6384e0dd, 12.55 s, -13.9 LUFS).
+- Keep reels ~7 MB: if make_reel.sh output is >8 MB, re-encode the final mp4 with `-crf 27` (Dec 8: 12.5 MB -> 7.0 MB, 11 chunks).
+  Re-split for push with `base64 -w 0 f.mp4 | split -b 847000 -d -a 2 - upload/f.mp4.b64.part` (make_reel.sh's own chunks are 2.3 MB, too big for one call).
+- Pushing chunks back-to-back can hit "Update is not a fast forward" when the Action commits in between; just retry that push once.
+- Wording: never claim a forecast that isn't real; the "+5°C" hook was the actual Dec 8 forecast high. "°" renders in Poppins ExtraBold.
