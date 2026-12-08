@@ -1,0 +1,18 @@
+# meme reel: +5°C in december -> toronto back on the patio -> snow squall punchline (Dec 8 2026). Clips: GenerateVideo dec8-p1..p4 (clip audio dropped).
+# music_cute_happy_beat from src 11.82 (bar ~2.97 s); cuts at 3.0/5.95/8.95 on bar starts; record scratch kills music on the squall.
+CLIP	clips/dec8-p1.mp4	0.3	3.0
+TEXT	0	1.4	270	forecast: +5°C
+TEXT	1.4	3.0	270	toronto:
+CLIP	clips/dec8-p2.mp4	2.0	2.95
+TEXT	0	2.95	270	patio season\nis back
+CLIP	clips/dec8-p3.mp4	1.0	3.0
+TEXT	0	3.0	270	it's basically\nspring
+CLIP	clips/dec8-p4.mp4	0.4	2.6	1.0
+TEXT	0	3.6	270	toronto weather\n20 mins later:
+MUSIC	sounds/music_cute_happy_beat.mp3	0	11.82	8.95	-18	0.1
+SFX	sounds/sfx_whoosh_zoom.mp3	1.25	-18	0	0.5
+SFX	sounds/sfx_bruh.mp3	6.5	-14
+SFX	sounds/sfx_record_scratch.mp3	8.85	-16	0	0.9
+SFX	sounds/amb_winter_wind.mp3	8.95	-21	0	3.6
+SFX	sounds/sfx_sad_trombone.mp3	9.8	-13	0	2.75
+COVER	10.2
