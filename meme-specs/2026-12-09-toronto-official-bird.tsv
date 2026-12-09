@@ -1,0 +1,21 @@
+# meme reel: birdwatching in toronto -> 'rare' bird = construction crane -> whole flock -> toronto's official bird (Dec 9 2026, late morning, sunny 5C).
+# Clips: GenerateVideo crane_p1, crane_p2c (own binocular mask), crane_p3, crane_p4 (clip audio dropped). Birds ambience on shot 1, record scratch kills it,
+# music_private_eye_comedy starts at 3.0 so its stings (src 2.35/6.65) land on the cuts at 5.35 and 9.65.
+CLIP	clips/crane_p1.mp4	0.3	3.0
+TEXT	0	3.0	270	pov: you go\nbirdwatching\nin toronto
+CLIP	clips/crane_p2c.mp4	1.6	2.35
+TEXT	0	2.35	270	omg a rare one!!
+CLIP	clips/crane_p3.mp4	0.3	4.3
+TEXT	0	2.0	270	wait...
+TEXT	2.0	4.3	270	it's a whole\nflock??
+CLIP	clips/crane_p4.mp4	0.5	3.0	0.5
+TEXT	0	1.8	270	toronto's\nofficial bird
+TEXT	1.8	3.5	270	they never fly\nsouth for winter
+MUSIC	sounds/music_private_eye_comedy.mp3	3.0	0	10.15	-18	0.6
+SFX	sounds/amb_birds_park.mp3	0	-19	2.0	3.05
+SFX	sounds/sfx_record_scratch.mp3	2.9	-16	0	0.9
+SFX	sounds/sfx_camera_shutter.mp3	4.1	-15	0	1.0
+SFX	sounds/sfx_bruh.mp3	7.6	-14
+SFX	sounds/sfx_whoosh_zoom.mp3	9.5	-18	0	0.5
+SFX	sounds/sfx_crowd_laugh.mp3	11.6	-16	0	1.6
+COVER	10.6
