@@ -1,0 +1,22 @@
+# meme reel: one goose blocks the waterfront path -> hisses -> calls the whole crew -> 'toronto geese: pay no rent. fear no one.' (Dec 9 2026 evening, 7C sunny).
+# Clips: GenerateVideo goose_g1..g4 (clip audio dropped). music_numskull_dumb_comedy beats every ~0.8 s from src 0.39 -> cuts at 3.2/6.4/9.6 land on beats; record scratch before punchline, music returns.
+CLIP	clips/goose_g1.mp4	0.3	3.2
+TEXT	0	3.2	1180	pov: you need to get\npast one goose
+CLIP	clips/goose_g2.mp4	0.4	3.2
+TEXT	0	1.3	1180	it's not moving.
+TEXT	1.3	3.2	1180	you're moving.
+CLIP	clips/goose_g3.mp4	1.2	3.2
+TEXT	0	3.2	270	it called\nthe whole crew
+CLIP	clips/goose_g4.mp4	0.5	4.0	0.4
+TEXT	0	1.6	270	toronto geese:
+TEXT	1.6	4.4	270	pay no rent.\nfear no one.
+MUSIC	sounds/music_numskull_dumb_comedy.mp3	0	0.39	9.6	-18	0.12
+MUSIC	sounds/music_numskull_dumb_comedy.mp3	9.6	6.79	4.4	-18	0.9
+SFX	sounds/sfx_whoosh_zoom.mp3	3.05	-18	0	0.4
+SFX	sounds/sfx_goose_hiss.mp3	3.7	-13	0	1.6
+SFX	sounds/sfx_bruh.mp3	4.55	-14
+SFX	sounds/sfx_goose_honks.mp3	6.5	-14
+SFX	sounds/sfx_record_scratch.mp3	9.45	-16	0	0.9
+SFX	sounds/sfx_goose_honk.mp3	11.25	-13
+SFX	sounds/sfx_crowd_laugh.mp3	11.9	-17	0	2.0
+COVER	5.2
