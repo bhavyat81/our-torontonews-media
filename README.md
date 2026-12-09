@@ -108,6 +108,9 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
   2026-12-09 toronto's official bird ("pov: you go birdwatching in toronto" / binocular view -> "omg a rare one!!" crane / "wait... it's a whole
   flock??" skyline cranes / "toronto's official bird" / "they never fly south for winter"; music_private_eye_comedy + birds ambience + camera shutter)
   https://www.instagram.com/reel/DgvBrAxROMt/ (Buffer 6b1983e1820330a936090600, 13.15 s, -13.9 LUFS).
+  2026-12-09 evening goose on the path ("pov: you need to get past one goose" / "it's not moving." -> "you're moving." hiss / "it called the whole crew" /
+  "toronto geese:" -> "pay no rent. fear no one."; music_numskull_dumb_comedy + new CC0 goose hiss/honks) https://www.instagram.com/reel/DgvuR3dhQce/
+  (Buffer 6b19de62c48a8497396204da, 14.0 s, -14.6 LUFS, peak -1.1). make_reel.sh gave 17.5 MB -> re-encoded crf 28 = 8.2 MB (28 chunks of 400000).
 - Dec 9: box.shell stdout is capped at ~524 KB, so 847000-byte chunks read via shell got TRUNCATED (Action failed on base64 -d).
   Split with -b 400000 instead and check content length == file size before each push_files. If bad chunks were pushed,
   delete_file the part00 first, then re-push parts 01.. and part00 last.
