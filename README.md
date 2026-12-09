@@ -105,3 +105,11 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
 - make_meme_reel.py fix (Dec 8): the shot trim `-t` is now an input option; before, the second output `-t` overrode it, so CLIP
   `hold` never froze (it just played on). Holds now freeze the last trimmed frame as intended.
 - Wording: never claim a forecast that isn't real; the "+5°C" hook was the actual Dec 8 forecast high. "°" renders in Poppins ExtraBold.
+  2026-12-09 toronto's official bird ("pov: you go birdwatching in toronto" / binocular view -> "omg a rare one!!" crane / "wait... it's a whole
+  flock??" skyline cranes / "toronto's official bird" / "they never fly south for winter"; music_private_eye_comedy + birds ambience + camera shutter)
+  https://www.instagram.com/reel/DgvBrAxROMt/ (Buffer 6b1983e1820330a936090600, 13.15 s, -13.9 LUFS).
+- Dec 9: box.shell stdout is capped at ~524 KB, so 847000-byte chunks read via shell got TRUNCATED (Action failed on base64 -d).
+  Split with -b 400000 instead and check content length == file size before each push_files. If bad chunks were pushed,
+  delete_file the part00 first, then re-push parts 01.. and part00 last.
+- GenerateVideo 9:16 "binocular" prompts render a stacked figure-8 vignette; instead generate a plain telephoto shot and overlay
+  a single round blurred mask (PIL ellipse r=520 + GaussianBlur 28) with ffmpeg overlay.
