@@ -116,3 +116,8 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
   delete_file the part00 first, then re-push parts 01.. and part00 last.
 - GenerateVideo 9:16 "binocular" prompts render a stacked figure-8 vignette; instead generate a plain telephoto shot and overlay
   a single round blurred mask (PIL ellipse r=520 + GaussianBlur 28) with ffmpeg overlay.
+- Dec 10: GenerateVideo clips now come out 1056x1920 24fps with an attached mjpeg thumbnail stream; the builder's scale(increase)+crop
+  gives 1080x1920 30fps fine. alimiter limit lowered 0.84 -> 0.81 in make_meme_reel.py (AAC encode was overshooting to -1.4 dBTP; now -1.7).
+  drawtext auto-size underestimates Poppins width (~0.55*fontsize per char): keep lines <= ~16 chars or the text runs off the edges.
+  2026-12-10 toronto fog ("pov: you open the blinds this morning" white fog / "wait..." -> "where'd the cn tower go??" / "toronto at 9am:" ->
+  "silent hill dlc" / "toronto by 2pm:" -> "mix of sun and cloud like nothing happened"; private_eye + numskull, new CC0 fog horn, 14.0 s, -14.0 LUFS, TP -1.7).

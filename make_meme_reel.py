@@ -95,7 +95,7 @@ if labels:
     j = json.loads(e[e.rindex("{"):e.rindex("}") + 1])
     ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
           f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
-    mix2 = os.path.join(tmp, "mix2.wav"); ff("-i", mix, "-af", ln + ",alimiter=limit=0.84:level=false", "-ar", "48000", mix2); mix = mix2
+    mix2 = os.path.join(tmp, "mix2.wav"); ff("-i", mix, "-af", ln + ",alimiter=limit=0.81:level=false", "-ar", "48000", mix2); mix = mix2
 else:
     ff("-f", "lavfi", "-i", f"anullsrc=channel_layout=stereo:sample_rate=48000", "-t", str(T), mix)
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
