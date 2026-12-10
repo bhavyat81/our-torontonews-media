@@ -120,4 +120,5 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
   gives 1080x1920 30fps fine. alimiter limit lowered 0.84 -> 0.81 in make_meme_reel.py (AAC encode was overshooting to -1.4 dBTP; now -1.7).
   drawtext auto-size underestimates Poppins width (~0.55*fontsize per char): keep lines <= ~16 chars or the text runs off the edges.
   2026-12-10 toronto fog ("pov: you open the blinds this morning" white fog / "wait..." -> "where'd the cn tower go??" / "toronto at 9am:" ->
-  "silent hill dlc" / "toronto by 2pm:" -> "mix of sun and cloud like nothing happened"; private_eye + numskull, new CC0 fog horn, 14.0 s, -14.0 LUFS, TP -1.7).
+  "silent hill dlc" / "toronto by 2pm:" -> "mix of sun and cloud like nothing happened"; private_eye + numskull, new CC0 fog horn) https://www.instagram.com/reel/DgxjkgXhNuR/
+  (Buffer 6b1acf83debf858b01a73143, 14.0 s, -14.0 LUFS, TP -1.7, cover 8200 ms "silent hill dlc"; 4 x 400000-byte chunks per push_files call works).
