@@ -1,0 +1,25 @@
+# meme reel: nobody: / toronto squirrels in december: -> stealing your bagel / it's bulking season -> wrecking your balcony plants -> he's not fat. / he's insulated.
+# Clips sq1..sq4 = GenerateVideo Dec 11 morning. Clip audio dropped. numskull from 2.6 puts its 0.8 s beat grid on cuts 3.4/6.6/9.8 and the 11.4 punchline.
+# New CC0: TRP squirrel chewing (Toronto field recording, 570988), sdroliasnick single boing (731262).
+CLIP	clips/sq1.mp4	0.6	3.4
+TEXT	0	1.3	300	nobody:
+TEXT	1.3	3.4	300	toronto squirrels\nin december:
+CLIP	clips/sq2.mp4	0.5	3.2
+TEXT	0	1.6	300	stealing\nyour bagel
+TEXT	1.6	3.2	300	it's bulking\nseason
+CLIP	clips/sq3.mp4	0.3	3.2
+TEXT	0	3.2	300	wrecking your\nbalcony plants
+CLIP	clips/sq4.mp4	0.4	3.2	0.6
+TEXT	0	1.6	1350	he's not fat.
+TEXT	1.6	3.8	1350	he's insulated.
+MUSIC	sounds/music_numskull_dumb_comedy.mp3	0	2.6	13.6	-18	0.8
+SFX	sounds/amb_winter_wind.mp3	0	-24	0	3.4
+SFX	sounds/sfx_record_scratch.mp3	1.25	-17	0	0.9
+SFX	sounds/sfx_whoosh_small.mp3	3.3	-15	0	0.6
+SFX	sounds/sfx_squirrel_chewing.mp3	3.4	-15	12.8	3.2
+SFX	sounds/sfx_bruh.mp3	5.0	-14
+SFX	sounds/sfx_whoosh_zoom.mp3	6.5	-17	0	0.5
+SFX	sounds/sfx_record_scratch.mp3	9.7	-16	0	0.9
+SFX	sounds/sfx_boing.mp3	11.4	-14	0	1.2
+SFX	sounds/sfx_crowd_laugh.mp3	11.55	-16	0	2.0
+COVER	12.0
