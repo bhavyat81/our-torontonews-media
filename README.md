@@ -126,3 +126,7 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
   "wrecking your balcony plants" / chonky squirrel "he's not fat." -> "he's insulated."; music_numskull_dumb_comedy from 2.6 (0.8 s beat on cuts) + new CC0
   squirrel chewing (TRP 570988) + boing (sdroliasnick 731262)) https://www.instagram.com/reel/Dg0HuFhQEer/ (Buffer 6b1c1f87b64bd9c0f1d31d27, asset
   6b1c1f7eb38b7d60a2daf9bf, 13.6 s, -14.2 LUFS, TP -1.2, cover 12000 ms; crf 27 = 5.8 MB, 20 x 400000-byte chunks).
+  2026-12-11 evening 905 vs condo lights ("the 905 in december:" lit house / "you can see it from space" / "my toronto condo balcony:" ->
+  "it's giving festive" / tiny tree "rent ate the lights budget" -> "happy holidays from unit 1407"; new CC0 jingle bells remix + sleigh bells,
+  record scratch, wind, bruh, sad trombone, deck the halls bells) https://www.instagram.com/reel/Dg036FLRc8B/ (Buffer 6b1c8262d42c9c6400597e58,
+  asset 6b1c825aa1b967204a03cf5e, 14.4 s, -14.0 LUFS, TP -1.7, cover 9500 ms "it's giving festive"; 6.9 MB at crf 23, 24 x 400000-byte chunks).
