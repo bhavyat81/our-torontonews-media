@@ -1,0 +1,22 @@
+# meme reel (Dec 11 evening) - GenerateVideo clips xl1..xl4, see drafts/2026-12-11-905-vs-condo-lights-PLAN.md
+# the 905 in december: (huge lit house) -> you can see it from space -> my toronto condo balcony: (one sad string) -> it's giving festive -> rent ate the lights budget / happy holidays from unit 1407
+# Music: CC0 Jingle Bells remix (100 bpm, bar 2.4 s) from 2.4 so its accents land on 0/3.6/7.2; hard stop at 7.2 (record scratch) for the condo reveal.
+CLIP	clips/xl1.mp4	1.0	3.6
+TEXT	0	3.6	300	the 905 in\ndecember:
+CLIP	clips/xl2.mp4	1.3	3.6
+TEXT	0	3.6	300	you can see it\nfrom space
+CLIP	clips/xl3.mp4	1.0	3.6
+TEXT	0	1.6	300	my toronto\ncondo balcony:
+TEXT	1.6	3.6	300	it's giving\nfestive
+CLIP	clips/xl4.mp4	1.6	3.2	0.4
+TEXT	0	1.6	300	rent ate the\nlights budget
+TEXT	1.6	3.6	300	happy holidays\nfrom unit 1407
+MUSIC	sounds/music_jingle_bells_remix.mp3	0	2.4	7.25	-18	0.1
+SFX	sounds/sfx_sleigh_bells.mp3	0	-22	0	7.2
+SFX	sounds/sfx_whoosh_small.mp3	3.5	-15	0	0.6
+SFX	sounds/sfx_record_scratch.mp3	7.1	-15	0	0.9
+SFX	sounds/amb_winter_wind.mp3	7.2	-24	0	7.2
+SFX	sounds/sfx_bruh.mp3	8.8	-14
+SFX	sounds/sfx_sad_trombone.mp3	10.9	-14
+SFX	sounds/music_deck_the_halls_bells.mp3	12.4	-20	0	2.0
+COVER	9.5
