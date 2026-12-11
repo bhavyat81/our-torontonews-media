@@ -122,3 +122,7 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
   2026-12-10 toronto fog ("pov: you open the blinds this morning" white fog / "wait..." -> "where'd the cn tower go??" / "toronto at 9am:" ->
   "silent hill dlc" / "toronto by 2pm:" -> "mix of sun and cloud like nothing happened"; private_eye + numskull, new CC0 fog horn) https://www.instagram.com/reel/DgxjkgXhNuR/
   (Buffer 6b1acf83debf858b01a73143, 14.0 s, -14.0 LUFS, TP -1.7, cover 8200 ms "silent hill dlc"; 4 x 400000-byte chunks per push_files call works).
+  2026-12-11 toronto squirrels in december ("nobody:" / "toronto squirrels in december:" sprint / "stealing your bagel" -> "it's bulking season" /
+  "wrecking your balcony plants" / chonky squirrel "he's not fat." -> "he's insulated."; music_numskull_dumb_comedy from 2.6 (0.8 s beat on cuts) + new CC0
+  squirrel chewing (TRP 570988) + boing (sdroliasnick 731262)) https://www.instagram.com/reel/Dg0HuFhQEer/ (Buffer 6b1c1f87b64bd9c0f1d31d27, asset
+  6b1c1f7eb38b7d60a2daf9bf, 13.6 s, -14.2 LUFS, TP -1.2, cover 12000 ms; crf 27 = 5.8 MB, 20 x 400000-byte chunks).
