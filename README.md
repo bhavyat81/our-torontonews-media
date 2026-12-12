@@ -130,3 +130,7 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
   "it's giving festive" / tiny tree "rent ate the lights budget" -> "happy holidays from unit 1407"; new CC0 jingle bells remix + sleigh bells,
   record scratch, wind, bruh, sad trombone, deck the halls bells) https://www.instagram.com/reel/Dg036FLRc8B/ (Buffer 6b1c8262d42c9c6400597e58,
   asset 6b1c825aa1b967204a03cf5e, 14.4 s, -14.0 LUFS, TP -1.7, cover 9500 ms "it's giving festive"; 6.9 MB at crf 23, 24 x 400000-byte chunks).
+  2026-12-12 yorkdale parking on a december saturday ("pov: yorkdale on a december saturday" / "lap 1:" / "lap 9:" -> "i live here now" /
+  "his lights are on!!" -> "i'm putting my signal on" / open trunk "he's just loading bags" -> "for 25 minutes"; music_private_eye_comedy + record scratch,
+  traffic horns, bruh, whoosh, sad trombone, crowd laugh) https://www.instagram.com/reel/Dg2r_OfuIyg/ (Buffer 6b1d6ffb669944ad5fe22ff1, asset
+  6b1d6ff80ecf221fa304a98b, 14.4 s, -13.9 LUFS, peak -1.5, cover 12500 ms; crf 27 = 4.6 MB, 16 x 400000-byte chunks).
