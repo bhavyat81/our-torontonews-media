@@ -1,0 +1,23 @@
+# meme reel: pov: yorkdale on a december saturday -> lap 1: / lap 9: i live here now -> his lights are on!! / i'm putting my signal on -> he's just loading bags / for 25 minutes
+# Clips c1,c2b,c3b,c4 = GenerateVideo Dec 12 morning (clips/dec12). Clip audio dropped. private_eye stings at 2.35 (lap 1) and 6.65 (cut 6.6).
+CLIP	clips/dec12/c1.mp4	0.3	3.3
+TEXT	0	1.9	330	pov: yorkdale\non a december\nsaturday
+TEXT	1.9	3.3	330	lap 1:
+CLIP	clips/dec12/c2b.mp4	0.5	3.3
+TEXT	0	1.5	330	lap 9:
+TEXT	1.5	3.3	330	lap 9:\ni live here now
+CLIP	clips/dec12/c3b.mp4	0.6	3.3
+TEXT	0	1.6	330	his lights\nare on!!
+TEXT	1.6	3.3	330	i'm putting my\nsignal on
+CLIP	clips/dec12/c4.mp4	0.3	3.9	0.6
+TEXT	0	1.8	330	he's just\nloading bags
+TEXT	1.8	4.5	330	for 25 minutes
+MUSIC	sounds/music_private_eye_comedy.mp3	0	0	12.2	-18	0.8
+SFX	sounds/sfx_record_scratch.mp3	1.85	-17	0	0.9
+SFX	sounds/sfx_horns_traffic.mp3	3.3	-22	0	3.3
+SFX	sounds/sfx_bruh.mp3	4.85	-14
+SFX	sounds/sfx_whoosh_zoom.mp3	6.5	-16	0	0.5
+SFX	sounds/sfx_record_scratch.mp3	9.8	-16	0	0.9
+SFX	sounds/sfx_sad_trombone.mp3	11.7	-13
+SFX	sounds/sfx_crowd_laugh.mp3	12.3	-18	0	2.0
+COVER	12.5
