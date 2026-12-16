@@ -1,0 +1,21 @@
+# 2026-12-16 the city plow (windrow after shovelling)
+CLIP	clips/dec16/pl1.mp4	0.3	3.3
+TEXT	0	1.7	270	pov: you just\nshovelled the\nwhole driveway
+TEXT	1.7	3.3	270	45 mins.\nmy back is gone.
+CLIP	clips/dec16/pl2.mp4	1.2	3.2
+TEXT	0	3.2	270	the city plow\nat 11pm:
+CLIP	clips/dec16/pl3.mp4	0.5	3.4
+TEXT	0	1.5	270	my driveway\n2 mins later:
+TEXT	1.5	3.4	270	round 2.\ni guess.
+CLIP	clips/dec16/pl4.mp4	1.4	3.4	0.4
+TEXT	0	1.7	270	he does this\non purpose
+TEXT	1.7	3.8	270	see you at\n3am bestie
+MUSIC	sounds/music_private_eye_comedy.mp3	0	0	13.7	-18	0.6
+SFX	sounds/sfx_shovel_scrape.mp3	0.1	-21	6.8	1.0
+SFX	sounds/sfx_whoosh_zoom.mp3	3.2	-15
+SFX	sounds/sfx_plow_pass.mp3	3.3	-17	16.8	3.3
+SFX	sounds/sfx_record_scratch.mp3	6.45	-16	0	0.9
+SFX	sounds/sfx_sad_trombone.mp3	8.0	-13
+SFX	sounds/sfx_bruh.mp3	9.95	-13
+SFX	sounds/sfx_crowd_laugh.mp3	11.6	-16
+COVER	12.0
