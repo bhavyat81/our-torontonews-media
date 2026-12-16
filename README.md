@@ -134,3 +134,8 @@ Local working copy: `/workspace/our-torontonews-reels` (box). Public repo: https
   "his lights are on!!" -> "i'm putting my signal on" / open trunk "he's just loading bags" -> "for 25 minutes"; music_private_eye_comedy + record scratch,
   traffic horns, bruh, whoosh, sad trombone, crowd laugh) https://www.instagram.com/reel/Dg2r_OfuIyg/ (Buffer 6b1d6ffb669944ad5fe22ff1, asset
   6b1d6ff80ecf221fa304a98b, 14.4 s, -13.9 LUFS, peak -1.5, cover 12500 ms; crf 27 = 4.6 MB, 16 x 400000-byte chunks).
+  2026-12-16 the city plow ("pov: you just shovelled the whole driveway" / "45 mins. my back is gone." / "the city plow at 11pm:" / "my driveway 2 mins later:" ->
+  "round 2. i guess." / plow driving off "he does this on purpose" -> "see you at 3am bestie"; music_private_eye_comedy + new CC0 plow pass (kyles 635743) + shovel scrape
+  (jobel0092 268056), whoosh, record scratch, sad trombone, bruh, crowd laugh) https://www.instagram.com/reel/DhBtYtVAf79/ (Buffer 6b2314c25124c03760e7f4c6, asset
+  6b2314b94b4cae7174dac7ee, 13.7 s, -14.4 LUFS, TP -1.6, cover 12000 ms; crf 27 = 4.8 MB, 16 x 400000-byte chunks).
+- Buffer upload_asset also accepts a local `file` (one PUT), but keep hosting on GitHub per the routine.
